@@ -1,7 +1,7 @@
 NAME:=ft_ls
 CC:=clang
 CFLAGS:=-Wall -Wextra -Werror
-SRC:=main.c opt.c
+SRC:=main.c opt.c files.c
 SRC:=$(addprefix src/, $(SRC))
 OBJ:=$(SRC:.c=.o)
 

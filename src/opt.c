@@ -1,16 +1,15 @@
 #define _XOPEN_SOURCE
 #include "ls.h"
-#include <stdio.h>
-#include <string.h>
+#include "opts.h"
 #include <unistd.h>
 
-progargs_t	parse_args(int argc, char **argv)
+progargs_t	parse_args(const int argc, char **argv)
 {
-	char		c;
+	int			c;
 	progargs_t	args;
 
-	memset(&args, 0, sizeof(args));
-	while ((c = getopt(argc, argv, "lRart")) != -1)
+	args = (progargs_t){0};
+	while ((c = getopt(argc, argv, OPTSTRING)) != -1)
 	{
 		switch (c)
 		{
@@ -28,6 +27,9 @@ progargs_t	parse_args(int argc, char **argv)
 			break ;
 		case 't':
 			args.time = true;
+			break ;
+		default:
+			args.error = true;
 			break ;
 		}
 	}

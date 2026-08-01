@@ -16,13 +16,15 @@ void	error(char *path, char *wording)
 	perror(err);
 }
 
-void	print_dir(int dfd)
+void	print_dir(const int dfd)
 {
 	char			buf[GETDENTS64_BUFSZ];
 	ssize_t			bpos;
 	ssize_t			nread;
 	struct dirent64	*d;
 
+	bpos = 0;
+	d = NULL;
 	while ((nread = getdents64(dfd, buf, GETDENTS64_BUFSZ)) > 0)
 	{
 		bpos = 0;
@@ -55,6 +57,9 @@ int	dispatch_by_type(char *path)
 		}
 		print_dir(fd);
 		close(fd);
+	}
+	else
+	{
 	}
 	return (0);
 }
